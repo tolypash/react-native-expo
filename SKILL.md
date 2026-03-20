@@ -4,9 +4,9 @@ description: >
   React Native + Expo best practices and anti-patterns. Use when writing, reviewing,
   or refactoring React Native or Expo code. Covers keyboard handling, state management,
   useEffect avoidance, StyleSheet patterns, type-safe navigation, component structure,
-  custom hooks, TypeScript, performance, forms, accessibility, error handling, and images.
-  Triggers on tasks involving React Native components, Expo modules, mobile UI, or
-  cross-platform mobile development.
+  performance, forms, accessibility, error handling, and images. Triggers on tasks
+  involving React Native components, Expo modules, mobile UI, or cross-platform
+  mobile development.
 license: MIT
 metadata:
   author: tolypash
@@ -15,7 +15,7 @@ metadata:
 
 # React Native + Expo
 
-113 rules across 14 categories for building fast, maintainable React Native and Expo apps.
+76 rules across 11 categories for building fast, maintainable React Native and Expo apps.
 
 ## When to Apply
 
@@ -51,14 +51,10 @@ Reference these rules when:
 
 1. Use a state management library outside the React tree — don't lift all state through Context and props.
 2. Access store state through the library's React hook (selectors, snapshots) — never read the raw store during render.
-3. Mutate state through store actions, not in components.
-4. Persist state by subscribing to store changes, not by watching state in `useEffect`.
-5. Derive computed values inline or with selectors — never sync derived values into separate state.
-6. Keep UI-only state local with `useState` — promote to the store only when multiple components need it.
-7. Split stores by domain — never a single monolithic store.
-8. Never put non-serializable values (functions, class instances, refs) in persisted state.
-9. Hydrate state from storage before the first render — avoid a flash of empty or stale UI.
-10. Reset domain state explicitly on logout or session end — never rely on unmount to clean up global state.
+3. Persist state by subscribing to store changes, not by watching state in `useEffect`.
+4. Never put non-serializable values (functions, class instances, refs) in persisted state.
+5. Hydrate state from storage before the first render — avoid a flash of empty or stale UI.
+6. Reset domain state explicitly on logout or session end — never rely on unmount to clean up global state.
 
 ---
 
@@ -107,76 +103,28 @@ Reference these rules when:
 ## COMPONENTS
 
 1. Keep components under 200 lines — extract logic into hooks, UI into sub-components.
-2. Separate business logic from UI — logic in a custom hook, rendering in the component.
-3. Prefer composition over configuration: `children` and render props over long lists of boolean flags.
-4. Never define a component inside another component — always at module scope.
-5. Use `forwardRef` when a parent needs imperative control (focus, scroll, measure).
-6. Use `Pressable` over `TouchableOpacity` for new interactive elements.
-7. Every list item must have a stable `key` — never use array index for dynamic lists.
-8. Use `FlatList` or `SectionList` for lists of unknown length — never `ScrollView` + `.map()`.
-9. Wrap every screen in `SafeAreaView` or use `useSafeAreaInsets()` — never let content render behind the notch, status bar, or home indicator.
-10. Use `useSafeAreaInsets()` over `SafeAreaView` when you need fine-grained control — e.g. applying insets to only the top or bottom.
-
----
-
-## HOOKS
-
-1. A hook should do one thing. Split hooks with multiple responsibilities.
-2. Never return JSX from a hook — hooks return data and callbacks, not elements.
-3. Hooks are not stores — never use a hook to share global mutable state between components.
-4. Data fetching, subscriptions, and timers belong in custom hooks, not inline in components.
-5. Return stable references — wrap callbacks in `useCallback` and expensive values in `useMemo` when they are used as dependencies or passed to memoized children.
-6. Prefer `useReducer` over multiple related `useState` calls for complex local state.
-7. Never call a hook conditionally — move the condition inside the hook.
-
----
-
-## TYPESCRIPT
-
-1. Never use `any` — use `unknown` and narrow with type guards.
-2. Use discriminated unions over boolean flags: `type Status = "idle" | "loading" | "success" | "error"`.
-3. Annotate async return types explicitly: `Promise<Order>` not `Promise<any>`.
-4. Avoid type assertions (`as`) — fix the type. If unavoidable, comment why.
-5. Use `satisfies` to validate objects against a type while preserving literal types.
-6. Use runtime validation (zod, yup) at system boundaries: API responses, route params, storage reads.
-7. Co-locate types with the code that uses them — only move to a shared `/types` directory when used across multiple domains.
-
----
-
-## IMPORTS
-
-1. Order imports: React → React Native → third-party → internal absolute → relative.
-2. Prefer Expo modules over raw React Native modules when an equivalent exists.
-3. Use absolute imports for cross-domain modules, relative imports within a feature folder.
-4. Never import a default export under a name different from its exported identifier.
-5. Barrel files (`index.ts`) are fine for a feature's public API — don't barrel-export everything blindly.
-6. Never import from deep internal paths of third-party libraries — use the public API.
+2. Never define a component inside another component — always at module scope.
+3. Use `Pressable` over `TouchableOpacity` for new interactive elements.
+4. Use `FlatList` or `SectionList` for lists of unknown length — never `ScrollView` + `.map()`.
+5. Wrap every screen in `SafeAreaView` or use `useSafeAreaInsets()` — never let content render behind the notch, status bar, or home indicator.
+6. Use `useSafeAreaInsets()` over `SafeAreaView` when you need fine-grained control — e.g. applying insets to only the top or bottom.
 
 ---
 
 ## PERFORMANCE
 
-1. Avoid anonymous function props on frequently-rendered components — use `useCallback`.
-2. Use `useMemo` only for genuinely expensive computations, not for every derived value.
-3. Keep state as local as possible — fewer subscribers means fewer re-renders.
-4. Provide `getItemLayout` to `FlatList` for fixed-height items to skip measurement.
-5. Set `removeClippedSubviews={true}` on long lists to reduce off-screen rendering.
-6. Never run expensive synchronous work during render — defer to `useMemo` or a background task.
-7. Use Reanimated worklets for animations — they run on the UI thread and never block JS.
-8. Lazy-load heavy screens with dynamic `import()` or Expo Router lazy routes.
-9. Debounce or throttle rapidly-firing handlers: text change, scroll, resize.
+1. Provide `getItemLayout` to `FlatList` for fixed-height items to skip measurement.
+2. Set `removeClippedSubviews={true}` on long lists to reduce off-screen rendering.
+3. Use Reanimated worklets for animations — they run on the UI thread and never block JS.
+4. Lazy-load heavy screens with dynamic `import()` or Expo Router lazy routes.
 
 ---
 
 ## FORMS & INPUTS
 
 1. Use controlled inputs (`value` + `onChangeText`) — React Native does not support uncontrolled inputs well.
-2. Validate on submit, not on every keystroke — show errors after the first attempt.
-3. Show one error per field — the most actionable one.
-4. Set `autoCapitalize="none"` and `autoCorrect={false}` on email and username inputs.
-5. Match `keyboardType` to the data: `email-address`, `numeric`, `phone-pad`, `decimal-pad`.
-6. Label every input — placeholder text alone is not a label (it disappears on focus).
-7. Write specific error messages: "Email is already in use" not "Invalid input".
+2. Set `autoCapitalize="none"` and `autoCorrect={false}` on email and username inputs.
+3. Match `keyboardType` to the data: `email-address`, `numeric`, `phone-pad`, `decimal-pad`.
 
 ---
 
@@ -188,7 +136,6 @@ Reference these rules when:
 4. Use `accessibilityHint` sparingly — only when the result of the action is not obvious from the label.
 5. Group related elements with `accessible={true}` on the container so screen readers treat them as one unit.
 6. Support dynamic text sizes — use relative font sizes and never clip text containers with fixed heights.
-7. Never convey meaning through color alone — always pair with text, icons, or shape.
 
 ---
 
@@ -196,10 +143,8 @@ Reference these rules when:
 
 1. Wrap every navigation stack in an Error Boundary — never let a JS error crash the entire app.
 2. Implement a crash recovery screen in the root Error Boundary — offer a "restart" action, not a white screen.
-3. Log errors to a remote service (Sentry, Bugsnag, Crashlytics) — `console.error` does not survive production.
-4. Handle all Promise rejections — unhandled rejections silently vanish in React Native.
-5. Show user-facing errors in the UI (toast, banner, inline) — never swallow errors silently.
-6. Guard against crash loops: if the app crashes on startup repeatedly, reset persisted state and notify the user.
+3. Handle all Promise rejections — unhandled rejections silently vanish in React Native.
+4. Guard against crash loops: if the app crashes on startup repeatedly, reset persisted state and notify the user.
 
 ---
 

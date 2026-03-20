@@ -1,27 +1,24 @@
 # React Native + Expo
 
-A single skill file with 113 rules across 14 categories for building fast, maintainable React Native and Expo apps.
+A single skill file with 76 rules across 11 categories for building fast, maintainable React Native and Expo apps.
 
-Distilled from real production experience — not invented conventions.
+Every rule is React Native or Expo specific — no generic React, TypeScript, or UX filler.
 
 ## Categories
 
 | # | Category | Rules |
 |---|----------|-------|
 | 1 | KEYBOARD | 12 |
-| 2 | STATE | 10 |
+| 2 | STATE | 6 |
 | 3 | EFFECTS | 8 |
 | 4 | STYLESHEETS | 9 |
 | 5 | NAVIGATION | 10 |
-| 6 | COMPONENTS | 10 |
-| 7 | HOOKS | 7 |
-| 8 | TYPESCRIPT | 7 |
-| 9 | IMPORTS | 6 |
-| 10 | PERFORMANCE | 9 |
-| 11 | FORMS & INPUTS | 7 |
-| 12 | ACCESSIBILITY | 7 |
-| 13 | ERROR HANDLING | 6 |
-| 14 | IMAGES & ASSETS | 5 |
+| 6 | COMPONENTS | 6 |
+| 7 | PERFORMANCE | 4 |
+| 8 | FORMS & INPUTS | 3 |
+| 9 | ACCESSIBILITY | 6 |
+| 10 | ERROR HANDLING | 4 |
+| 11 | IMAGES & ASSETS | 5 |
 
 ## Usage
 
