@@ -3,20 +3,19 @@
   "organization": "React Native + Expo",
   "author": "tolypash",
   "date": "March 2026",
-  "abstract": "117 rules across 12 categories for building fast, maintainable React Native and Expo apps. Covers keyboard handling, state management, avoiding useEffect anti-patterns, StyleSheet organisation, type-safe navigation, component structure, custom hooks, TypeScript conventions, import ordering, performance, forms, and architecture.",
+  "abstract": "133 rules across 14 categories for building fast, maintainable React Native and Expo apps. Covers keyboard handling, state management, avoiding useEffect, StyleSheet organization, type-safe navigation, component structure, custom hooks, TypeScript, imports, performance, forms, accessibility, error handling, and images.",
   "references": [
     "https://reactnative.dev/docs/keyboardavoidingview",
     "https://reactnative.dev/docs/stylesheet",
     "https://reactnative.dev/docs/flatlist",
     "https://reactnative.dev/docs/pressable",
+    "https://reactnative.dev/docs/accessibilityinfo",
     "https://docs.expo.dev/",
+    "https://docs.expo.dev/versions/latest/sdk/image/",
     "https://docs.swmansion.com/react-native-reanimated/",
     "https://reactnavigation.org/docs/typescript/",
-    "https://valtio.dev/",
-    "https://zustand.docs.pmnd.rs/",
     "https://tanstack.com/query/latest",
     "https://zod.dev/",
-    "https://github.com/jonmumm/skills/blob/main/dont-use-use-effect.md",
     "https://react.dev/learn/you-might-not-need-an-effect",
     "https://developer.apple.com/documentation/uikit/uiresponder/1621576-keyboardwillshownotification"
   ]
