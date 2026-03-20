@@ -3,7 +3,7 @@
   "organization": "React Native + Expo",
   "author": "tolypash",
   "date": "March 2026",
-  "abstract": "133 rules across 14 categories for building fast, maintainable React Native and Expo apps. Covers keyboard handling, state management, avoiding useEffect, StyleSheet organization, type-safe navigation, component structure, custom hooks, TypeScript, imports, performance, forms, accessibility, error handling, and images.",
+  "abstract": "113 rules across 14 categories for building fast, maintainable React Native and Expo apps. Covers keyboard handling, state management, avoiding useEffect, StyleSheet organization, type-safe navigation, component structure, custom hooks, TypeScript, imports, performance, forms, accessibility, error handling, and images.",
   "references": [
     "https://reactnative.dev/docs/keyboardavoidingview",
     "https://reactnative.dev/docs/stylesheet",
